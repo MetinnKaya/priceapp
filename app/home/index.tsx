@@ -18,7 +18,7 @@ import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { useAppStore } from '@/store/useAppStore';
 import { calculateTimeCost, CostBreakdown } from '@/lib/calculator';
-import { Settings, Camera, Trash2, HelpCircle, ChevronDown } from 'lucide-react-native';
+import { Settings, Trash2, HelpCircle, ChevronDown } from 'lucide-react-native';
 import i18n, { setLocale } from '@/lib/i18n';
 
 /**
@@ -210,13 +210,7 @@ export default function HomeScreen() {
                             {/* Kaydet Butonu */}
                             <Button title={`${i18n.t('home_save')} 💾`} onPress={handleSave} />
                         </View>
-                    ) : (
-                        /* Fiyat girilmediyse → Tarama butonu göster */
-                        <TouchableOpacity onPress={() => router.push('/scan')} style={[styles.scanButton, { backgroundColor: dark ? '#374151' : '#DBEAFE' }]}>
-                            <Camera size={20} color="#3B82F6" />
-                            <Text style={styles.scanButtonText}>{i18n.t('scan_title') || i18n.t('home_scan')}</Text>
-                        </TouchableOpacity>
-                    )}
+                    ) : null}
                 </View>
 
                 {/* ===== GEÇMİŞ LİSTESİ ===== */}
@@ -310,8 +304,7 @@ const styles = StyleSheet.create({
     timeUnit: { alignItems: 'center' },
     timeValue: { fontSize: 36, fontWeight: 'bold' },
     timeLabel: { fontSize: 12, fontWeight: 'bold', textTransform: 'uppercase' },
-    scanButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 16, paddingVertical: 16, borderRadius: 16, gap: 8 },
-    scanButtonText: { color: '#3B82F6', fontWeight: 'bold' },
+
     historyTitle: { marginBottom: 16 },
     emptyText: { textAlign: 'center', paddingVertical: 40 },
     historyItem: { padding: 16, borderRadius: 16, marginBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

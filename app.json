@@ -15,7 +15,6 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "Fişleri okuyabilmemiz için kamerana erişmemiz gerekiyor.",
         "ITSAppUsesNonExemptEncryption": false
       },
       "bundleIdentifier": "com.metinnnky.saat"
@@ -26,10 +25,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
-      "permissions": [
-        "android.permission.CAMERA"
-      ]
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
