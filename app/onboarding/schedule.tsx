@@ -75,6 +75,9 @@ export default function ScheduleScreen() {
                             <View style={[styles.progressDot, styles.progressDotActive]} />
                         </View>
 
+                        {/* Spacer: Başlığı dikey olarak ortalar, klavye açılınca küçülür */}
+                        <View style={styles.spacer} />
+
                         {/* Başlık */}
                         <View style={styles.content}>
                             <Text style={styles.emoji}>⏰</Text>
@@ -126,6 +129,9 @@ export default function ScheduleScreen() {
                             </View>
                         </View>
 
+                        {/* Spacer: Butonu en alta iter */}
+                        <View style={styles.spacer} />
+
                         {/* Başla Butonu - Onboarding'i bitirir ve ana sayfaya gider */}
                         <Button
                             title={`${i18n.t('schedule_finish')} 🚀`}
@@ -146,7 +152,8 @@ const styles = StyleSheet.create({
     progressContainer: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginBottom: 24, marginTop: 16 },
     progressDot: { width: 8, height: 8, borderRadius: 4 },
     progressDotActive: { backgroundColor: '#3B82F6', width: 24 },
-    content: { flex: 1, justifyContent: 'center', alignItems: 'center', marginBottom: 24 },
+    spacer: { flex: 1 },
+    content: { alignItems: 'center', marginBottom: 24 },
     emoji: { fontSize: 48, marginBottom: 12 },
     title: { textAlign: 'center', marginBottom: 8 },
     subtitle: { fontSize: 16, textAlign: 'center', maxWidth: 280 },

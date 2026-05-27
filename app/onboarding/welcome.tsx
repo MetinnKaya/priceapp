@@ -15,7 +15,7 @@
  */
 
 import { View, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, Modal, Pressable, ScrollView } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context'; // Alt güvenli alan (home bar) mesafesini almak için
+import { SafeAreaView } from 'react-native-safe-area-context'; // Çentik ve home bar'dan kaçınmak için
 import { useRouter } from 'expo-router';          // Sayfalar arası gezinme
 import { useState, useEffect } from 'react';
 import { LinearGradient } from 'expo-linear-gradient'; // Gradient arka plan
@@ -36,8 +36,6 @@ const languages = [
 export default function WelcomeScreen() {
     const router = useRouter();
     const { setUserName, language, setLanguage, isDarkMode } = useAppStore();
-    // Cihazın güvenli alan mesafelerini al (üst çentik, alt home bar vs.)
-    const insets = useSafeAreaInsets();
 
     // Kullanıcının girdiği isim (local state - henüz store'a kaydedilmedi)
     const [name, setName] = useState('');
@@ -87,93 +85,112 @@ export default function WelcomeScreen() {
             colors={dark ? ['#1F2937', '#111827', '#0F172A'] : ['#EFF6FF', '#DBEAFE', '#BFDBFE']}
             style={styles.gradient}
         >
-            {/* KeyboardAvoidingView: Klavye açıldığında içeriğin yukarı kaymasını sağlar */}
-            <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20} // Klavye açıldığında ek boşluk bırakır
-                style={[styles.container, { paddingBottom: Math.max(insets.bottom, 20) + 20 }]} // Alt güvenli alan + ekstra boşluk
-            >
-                {/* Üst Bar - Dil Seçimi Butonu */}
-                <View style={styles.topBar}>
-                    <TouchableOpacity
-                        onPress={() => setShowLangDropdown(true)}
-                        style={[styles.langBtn, { backgroundColor: dark ? 'rgba(55,65,81,0.8)' : 'rgba(255,255,255,0.8)' }]}
+            {/* SafeAreaView: Telefon çentiği ve home bar alanlarından otomatik kaçınır */}
+            <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+                {/* KeyboardAvoidingView: Klavye açıldığında içeriği yukarı kaydırır */}
+                <KeyboardAvoidingView
+                    behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                    style={styles.keyboardView}
+                >
+                    {/* ScrollView: Klavye açıkken içerik sığmazsa kaydırma sağlar */}
+                    <ScrollView
+                        contentContainerStyle={styles.scrollContent}
+                        bounces={false}
+                        keyboardShouldPersistTaps="handled"
+                        showsVerticalScrollIndicator={false}
                     >
-                        <Text style={styles.langFlag}>{currentFlag}</Text>
-                        <ChevronDown size={12} color={dark ? '#9CA3AF' : '#6B7280'} />
-                    </TouchableOpacity>
-                </View>
-
-                {/* İlerleme Göstergesi - 3 nokta (1. adım aktif) */}
-                <View style={styles.progressContainer}>
-                    <View style={[styles.progressDot, styles.progressDotActive]} />
-                    <View style={[styles.progressDot, { backgroundColor: dark ? '#374151' : '#D1D5DB' }]} />
-                    <View style={[styles.progressDot, { backgroundColor: dark ? '#374151' : '#D1D5DB' }]} />
-                </View>
-
-                {/* Ana İçerik - Emoji, başlık ve alt başlık */}
-                <View style={styles.content}>
-                    <Text style={styles.emoji}>👋</Text>
-                    <Text variant="h1" style={[styles.title, { color: dark ? '#F9FAFB' : '#1F2937' }]}>
-                        {i18n.t('welcome_title')}
-                    </Text>
-                    <Text style={[styles.subtitle, { color: dark ? '#9CA3AF' : '#6B7280' }]}>
-                        {i18n.t('welcome_subtitle')}
-                    </Text>
-                </View>
-
-                {/* İsim Girişi */}
-                <View style={styles.inputSection}>
-                    <Input
-                        value={name}
-                        onChangeText={setName}
-                        placeholder={i18n.t('welcome_name_placeholder')}
-                        autoFocus  // Sayfa açıldığında otomatik odaklan
-                    />
-                </View>
-
-                {/* Devam Et Butonu - İsim girilmeden disabled kalır */}
-                <Button
-                    title={`${i18n.t('welcome_continue')} →`}
-                    onPress={handleNext}
-                    disabled={!name.trim()}
-                />
-
-                {/* Dil Seçimi Modal'ı - Bayrak butonuna basılınca açılır */}
-                <Modal visible={showLangDropdown} transparent animationType="fade" onRequestClose={() => setShowLangDropdown(false)}>
-                    {/* Overlay'e basılınca modal kapanır */}
-                    <Pressable style={styles.dropdownOverlay} onPress={() => setShowLangDropdown(false)}>
-                        <View style={[styles.dropdownMenu, { backgroundColor: dark ? '#1F2937' : '#fff' }]}>
-                            {languages.map((lang) => (
-                                <TouchableOpacity
-                                    key={lang.code}
-                                    style={[styles.dropdownItem, language === lang.code && { backgroundColor: '#3B82F6' }]}
-                                    onPress={() => handleLanguageSelect(lang.code)}
-                                >
-                                    <Text style={styles.dropdownFlag}>{lang.flag}</Text>
-                                    <Text style={[styles.dropdownText, { color: language === lang.code ? '#fff' : (dark ? '#F9FAFB' : '#1F2937') }]}>
-                                        {lang.code.toUpperCase()}
-                                    </Text>
-                                </TouchableOpacity>
-                            ))}
+                        {/* Üst Bar - Dil Seçimi Butonu */}
+                        <View style={styles.topBar}>
+                            <TouchableOpacity
+                                onPress={() => setShowLangDropdown(true)}
+                                style={[styles.langBtn, { backgroundColor: dark ? 'rgba(55,65,81,0.8)' : 'rgba(255,255,255,0.8)' }]}
+                            >
+                                <Text style={styles.langFlag}>{currentFlag}</Text>
+                                <ChevronDown size={12} color={dark ? '#9CA3AF' : '#6B7280'} />
+                            </TouchableOpacity>
                         </View>
-                    </Pressable>
-                </Modal>
-            </KeyboardAvoidingView>
+
+                        {/* İlerleme Göstergesi - 3 nokta (1. adım aktif) */}
+                        <View style={styles.progressContainer}>
+                            <View style={[styles.progressDot, styles.progressDotActive]} />
+                            <View style={[styles.progressDot, { backgroundColor: dark ? '#374151' : '#D1D5DB' }]} />
+                            <View style={[styles.progressDot, { backgroundColor: dark ? '#374151' : '#D1D5DB' }]} />
+                        </View>
+
+                        {/* Spacer: Başlığı dikey olarak ortalar, klavye açılınca küçülür */}
+                        <View style={styles.spacer} />
+
+                        {/* Ana İçerik - Emoji, başlık ve alt başlık */}
+                        <View style={styles.content}>
+                            <Text style={styles.emoji}>👋</Text>
+                            <Text variant="h1" style={[styles.title, { color: dark ? '#F9FAFB' : '#1F2937' }]}>
+                                {i18n.t('welcome_title')}
+                            </Text>
+                            <Text style={[styles.subtitle, { color: dark ? '#9CA3AF' : '#6B7280' }]}>
+                                {i18n.t('welcome_subtitle')}
+                            </Text>
+                        </View>
+
+                        {/* İsim Girişi */}
+                        <View style={styles.inputSection}>
+                            <Input
+                                value={name}
+                                onChangeText={setName}
+                                placeholder={i18n.t('welcome_name_placeholder')}
+                                autoFocus  // Sayfa açıldığında otomatik odaklan
+                            />
+                        </View>
+
+                        {/* Spacer: Butonu en alta iter */}
+                        <View style={styles.spacer} />
+
+                        {/* Devam Et Butonu - İsim girilmeden disabled kalır */}
+                        <Button
+                            title={`${i18n.t('welcome_continue')} →`}
+                            onPress={handleNext}
+                            disabled={!name.trim()}
+                        />
+                    </ScrollView>
+                </KeyboardAvoidingView>
+            </SafeAreaView>
+
+            {/* Dil Seçimi Modal'ı - Bayrak butonuna basılınca açılır */}
+            <Modal visible={showLangDropdown} transparent animationType="fade" onRequestClose={() => setShowLangDropdown(false)}>
+                {/* Overlay'e basılınca modal kapanır */}
+                <Pressable style={styles.dropdownOverlay} onPress={() => setShowLangDropdown(false)}>
+                    <View style={[styles.dropdownMenu, { backgroundColor: dark ? '#1F2937' : '#fff' }]}>
+                        {languages.map((lang) => (
+                            <TouchableOpacity
+                                key={lang.code}
+                                style={[styles.dropdownItem, language === lang.code && { backgroundColor: '#3B82F6' }]}
+                                onPress={() => handleLanguageSelect(lang.code)}
+                            >
+                                <Text style={styles.dropdownFlag}>{lang.flag}</Text>
+                                <Text style={[styles.dropdownText, { color: language === lang.code ? '#fff' : (dark ? '#F9FAFB' : '#1F2937') }]}>
+                                    {lang.code.toUpperCase()}
+                                </Text>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                </Pressable>
+            </Modal>
         </LinearGradient>
     );
 }
 
 const styles = StyleSheet.create({
     gradient: { flex: 1 },
-    container: { flex: 1, paddingHorizontal: 24, paddingTop: 50 }, // paddingBottom artık insets.bottom ile dinamik hesaplanıyor
-    topBar: { flexDirection: 'row', marginBottom: 16 },
+    safeArea: { flex: 1 },
+    keyboardView: { flex: 1 },
+    scrollContent: { flexGrow: 1, paddingHorizontal: 24, paddingBottom: 20 },
+    topBar: { flexDirection: 'row', marginBottom: 16, marginTop: 16 },
     langBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, gap: 4 },
     langFlag: { fontSize: 16 },
     progressContainer: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginBottom: 24 },
     progressDot: { width: 8, height: 8, borderRadius: 4 },
     progressDotActive: { backgroundColor: '#3B82F6', width: 24 },
-    content: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+    spacer: { flex: 1 },
+    content: { alignItems: 'center' },
     emoji: { fontSize: 56, marginBottom: 16 },
     title: { textAlign: 'center', marginBottom: 8 },
     subtitle: { fontSize: 16, textAlign: 'center', maxWidth: 280, lineHeight: 24 },

@@ -212,9 +212,9 @@ export default function HomeScreen() {
                         </View>
                     ) : (
                         /* Fiyat girilmediyse → Tarama butonu göster */
-                        <TouchableOpacity style={[styles.scanButton, { backgroundColor: dark ? '#374151' : '#DBEAFE' }]}>
+                        <TouchableOpacity onPress={() => router.push('/scan')} style={[styles.scanButton, { backgroundColor: dark ? '#374151' : '#DBEAFE' }]}>
                             <Camera size={20} color="#3B82F6" />
-                            <Text style={styles.scanButtonText}>{i18n.t('home_scan')}</Text>
+                            <Text style={styles.scanButtonText}>{i18n.t('scan_title') || i18n.t('home_scan')}</Text>
                         </TouchableOpacity>
                     )}
                 </View>

@@ -36,5 +36,14 @@
     "settings_language": "App Language",
     "settings_data": "DATA",
     "settings_reset": "Reset & Start Over",
-    "settings_select_language": "Select Language"
+    "settings_select_language": "Select Language",
+    "scan_title": "Scan Receipt",
+    "scan_subtitle": "Please align the receipt or tag.",
+    "scan_permission": "Camera permission is required.",
+    "scan_grant": "Grant Permission",
+    "scan_total_cost_prefix": "This receipt cost you",
+    "scan_total_cost_suffix": "of work.",
+    "scan_total": "Total",
+    "scan_retake": "Retake",
+    "scan_save": "Save to History"
 }

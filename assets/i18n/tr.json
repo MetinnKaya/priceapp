@@ -36,5 +36,14 @@
     "settings_language": "Uygulama Dili",
     "settings_data": "VERİLER",
     "settings_reset": "Sıfırla & Yeniden Başla",
-    "settings_select_language": "Dil Seçin"
+    "settings_select_language": "Dil Seçin",
+    "scan_title": "Fişi Tara",
+    "scan_subtitle": "Lütfen fişi veya etiketi kameraya okutun.",
+    "scan_permission": "Kameraya erişim izni gerekiyor.",
+    "scan_grant": "İzin Ver",
+    "scan_total_cost_prefix": "Bu fiş sana",
+    "scan_total_cost_suffix": "çalışmaya mal oldu.",
+    "scan_total": "Toplam",
+    "scan_retake": "Tekrar Çek",
+    "scan_save": "Geçmişe Kaydet"
 }
